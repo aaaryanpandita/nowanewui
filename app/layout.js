@@ -54,7 +54,7 @@ export const metadata = {
     siteName: "NOWA Finance",
     images: [
       {
-        url: "/assets/brand/onlyLogo.png",
+        url: "/brand/onlyLogo.png",
         width: 1200,
         height: 630,
         alt: "NOWA – AI Crypto Prediction Platform",
