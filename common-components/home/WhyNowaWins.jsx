@@ -1,9 +1,59 @@
 "use client";
 import { Check, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export default function WhyNowaWins() {
+  const tableRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      {
+        threshold: 0.2, // Trigger when 20% of element is visible
+        rootMargin: "0px"
+      }
+    );
+
+    if (tableRef.current) {
+      observer.observe(tableRef.current);
+    }
+
+    return () => {
+      if (tableRef.current) {
+        observer.unobserve(tableRef.current);
+      }
+    };
+  }, []);
+
   return (
     <section className="w-full bg-black text-white py-16 md:py-24 px-4 flex flex-col items-center">
+      <style jsx>{`
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(60px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-slide-up {
+          animation: slideUp 0.9s ease-out forwards;
+        }
+        .table-hidden {
+          opacity: 0;
+          transform: translateY(60px);
+        }
+      `}</style>
+
       {/* Toggle Badge */}
       <div className="mb-6 flex items-center gap-2 px-4 py-1 rounded-full border border-[#00FFA2]/50 bg-[#0B1A14]/40">
         <div className="w-5 h-5 rounded-full bg-[#00FFA2]/15 flex items-center justify-center">
@@ -25,7 +75,12 @@ export default function WhyNowaWins() {
       </p>
 
       {/* Table */}
-      <div className="w-full max-w-6xl mt-10 border border-[#00ffb2]/20 rounded-xl overflow-hidden">
+      <div 
+        ref={tableRef}
+        className={`w-full max-w-6xl mt-10 border border-[#00ffb2]/20 rounded-xl overflow-hidden ${
+          isVisible ? 'animate-slide-up' : 'table-hidden'
+        }`}
+      >
         {/* Table Head */}
         <div className="hidden sm:grid grid-cols-3 bg-[#0d1512] text-gray-400 text-sm py-4 px-6">
           <div>Feature</div>

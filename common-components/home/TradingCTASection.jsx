@@ -1,14 +1,65 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Zap, ArrowRight } from 'lucide-react';
 
 export default function TradingCTASection() {
+  const [visibleCards, setVisibleCards] = useState([]);
+  const cardsRef = useRef([]);
+  const bannerRef = useRef(null);
+  const [isBannerVisible, setIsBannerVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = cardsRef.current.indexOf(entry.target);
+            if (index !== -1 && !visibleCards.includes(index)) {
+              setVisibleCards((prev) => [...prev, index]);
+            }
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [visibleCards]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsBannerVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (bannerRef.current) {
+      observer.observe(bannerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-black text-white py-16 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Top CTA Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {/* Left Card - Bright Green */}
-          <div className="bg-emerald-400 rounded-3xl p-8 relative overflow-hidden">
+          <div 
+            ref={(el) => (cardsRef.current[0] = el)}
+            className={`bg-emerald-400 rounded-3xl p-8 relative overflow-hidden transition-all duration-700 ${
+              visibleCards.includes(0)
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
+          >
             {/* Icon */}
             <div className="bg-emerald-600 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
               <Zap className="w-6 h-6 text-black" />
@@ -31,9 +82,15 @@ export default function TradingCTASection() {
 
           {/* Right Card - Dark Green */}
           <div 
-            className="rounded-3xl p-8 relative overflow-hidden border border-emerald-500/30"
+            ref={(el) => (cardsRef.current[1] = el)}
+            className={`rounded-3xl p-8 relative overflow-hidden border border-emerald-500/30 transition-all duration-700 ${
+              visibleCards.includes(1)
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
             style={{
-              background: 'radial-gradient(circle at 10% 10%, rgba(0, 100, 60, 0.3) 0%, rgba(0, 20, 15, 0.8) 40%, #000 100%)'
+              background: 'radial-gradient(circle at 10% 10%, rgba(0, 100, 60, 0.3) 0%, rgba(0, 20, 15, 0.8) 40%, #000 100%)',
+              transitionDelay: '0.15s'
             }}
           >
             {/* Icon */}
@@ -58,7 +115,12 @@ export default function TradingCTASection() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="bg-[#FFFFFF0D] rounded-3xl p-12 text-center border border-gray-800">
+        <div 
+          ref={bannerRef}
+          className={`bg-[#FFFFFF0D] rounded-3xl p-12 text-center border border-gray-800 transition-all duration-1000 ${
+            isBannerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
+        >
           {/* Heading */}
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
             Ready to revolutionize your trading?

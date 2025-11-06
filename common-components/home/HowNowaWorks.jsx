@@ -1,6 +1,13 @@
 "use client";
 
+import { useEffect, useRef, useState } from 'react';
+
 export default function HowNowaWorks() {
+  const [visibleCards, setVisibleCards] = useState([]);
+  const cardsRef = useRef([]);
+  const bottomBoxRef = useRef(null);
+  const [isBottomVisible, setIsBottomVisible] = useState(false);
+
   const steps = [
     {
       id: "01",
@@ -53,6 +60,45 @@ export default function HowNowaWorks() {
     },
   ];
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = cardsRef.current.indexOf(entry.target);
+            if (index !== -1 && !visibleCards.includes(index)) {
+              setVisibleCards((prev) => [...prev, index]);
+            }
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [visibleCards]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsBottomVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (bottomBoxRef.current) {
+      observer.observe(bottomBoxRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="w-full bg-[#050E0A] text-white py-20 flex flex-col items-center px-4">
       {/* Badge */}
@@ -79,8 +125,16 @@ export default function HowNowaWorks() {
         {steps.map((step, index) => (
           <div
             key={index}
-            className="relative border border-[#00FFA2]/30 rounded-[14px] p-6 bg-radial-[at_5%_5%] from-[#00422C] to-[#000D09] to-25% backdrop-blur-sm"
-            style={{ boxShadow: "0 0 20px rgba(0,255,162,0.05)" }}
+            ref={(el) => (cardsRef.current[index] = el)}
+            className={`relative border border-[#00FFA2]/30 rounded-[14px] p-6 bg-radial-[at_5%_5%] from-[#00422C] to-[#000D09] to-25% backdrop-blur-sm transition-all duration-700 ${
+              visibleCards.includes(index)
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 translate-y-8'
+            }`}
+            style={{ 
+              boxShadow: "0 0 20px rgba(0,255,162,0.05)",
+              transitionDelay: `${index * 0.1}s`
+            }}
           >
             {/* Icon */}
             <div className="w-18 h-18  flex items-center justify-center mb-4 ">
@@ -110,7 +164,10 @@ export default function HowNowaWorks() {
 
      {/* Bottom Box */}
       <div
-        className="mt-8 max-w-6xl w-full border border-[#00FFA2]/25 rounded-[14px] p-6 bg-radial-[at_5%_5%] from-[#00422C] to-[#03100C] to-25% flex items-start gap-4"
+        ref={bottomBoxRef}
+        className={`mt-8 max-w-6xl w-full border border-[#00FFA2]/25 rounded-[14px] p-6 bg-radial-[at_5%_5%] from-[#00422C] to-[#03100C] to-25% flex items-start gap-4 transition-all duration-1000 ${
+          isBottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+        }`}
         style={{ boxShadow: "0 0 20px rgba(0,255,162,0.05)" }}
       >
         {/* Icon */}

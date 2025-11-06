@@ -1,4 +1,13 @@
+"use client";
+
+import { useEffect, useRef, useState } from 'react';
+
 export default function LeverageService() {
+  const [visibleCards, setVisibleCards] = useState([]);
+  const cardsRef = useRef([]);
+  const exampleBoxRef = useRef(null);
+  const [isExampleVisible, setIsExampleVisible] = useState(false);
+
   const plans = [
     {
       name: "Starter",
@@ -32,6 +41,45 @@ export default function LeverageService() {
     },
   ];
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = cardsRef.current.indexOf(entry.target);
+            if (index !== -1 && !visibleCards.includes(index)) {
+              setVisibleCards((prev) => [...prev, index]);
+            }
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [visibleCards]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsExampleVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (exampleBoxRef.current) {
+      observer.observe(exampleBoxRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-black text-white p-4 md:p-8">
       <div className="max-w-6xl mx-auto ">
@@ -63,20 +111,25 @@ export default function LeverageService() {
         </div>
 
         {/* Pricing Cards */}
-        {/* Pricing Cards */}
         <div className="grid md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
           {plans.map((plan, index) => (
             <div
               key={index}
+              ref={(el) => (cardsRef.current[index] = el)}
               className={`
         bg-radial-[at_5%_5%] from-[#00422C] to-[#000D09] to-25%
          rounded-2xl p-6 border border-emerald-500/25
         flex flex-col justify-between
-        backdrop-blur-sm transition-all
+        backdrop-blur-sm transition-all duration-700
         h-auto md:h-[440px] 
         relative overflow-hidden
-     
+        ${
+          visibleCards.includes(index)
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-8'
+        }
       `}
+              style={{ transitionDelay: `${index * 0.15}s` }}
             >
               {/* Bottom Dark Border Glow */}
               <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/50 to-transparent pointer-events-none"></div>
@@ -125,7 +178,12 @@ export default function LeverageService() {
         </div>
 
         {/* Example Trade Scenario */}
-        <div className="bg-radial-[at_5%_5%] from-[#00FFA91A] to-[#00FFA91A] to-10% border border-gray-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm">
+        <div 
+          ref={exampleBoxRef}
+          className={`bg-radial-[at_5%_5%] from-[#00FFA91A] to-[#00FFA91A] to-10% border border-gray-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-all duration-1000 ${
+            isExampleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
+        >
           <h2 className="text-xl md:text-2xl font-bold mb-6">
             Example Trade Scenario
           </h2>

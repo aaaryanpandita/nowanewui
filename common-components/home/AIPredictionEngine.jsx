@@ -1,7 +1,12 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TrendingUp, Activity, Signal, Database, Target, Shield, Zap } from 'lucide-react';
 
 export default function AIPredictionEngine() {
+  const [visibleCards, setVisibleCards] = useState([]);
+  const cardsRef = useRef([]);
+  const enhancementBoxRef = useRef(null);
+  const [isEnhancementVisible, setIsEnhancementVisible] = useState(false);
+
   const features = [
     {
       icon: TrendingUp,
@@ -47,6 +52,45 @@ export default function AIPredictionEngine() {
     "Predictive Analytics"
   ];
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = cardsRef.current.indexOf(entry.target);
+            if (index !== -1 && !visibleCards.includes(index)) {
+              setVisibleCards((prev) => [...prev, index]);
+            }
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, [visibleCards]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsEnhancementVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (enhancementBoxRef.current) {
+      observer.observe(enhancementBoxRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-black text-white p-8 md:p-12 flex items-center justify-center">
       <div className="max-w-6xl w-full">
@@ -73,7 +117,13 @@ export default function AIPredictionEngine() {
             return (
               <div
                 key={index}
-                className="bg-[#FFFFFF0D] border border-white/10 rounded-2xl p-8 hover:border-emerald-400/50 transition-all duration-300 group"
+                ref={(el) => (cardsRef.current[index] = el)}
+                className={`bg-[#FFFFFF0D] border border-white/10 rounded-2xl p-8 hover:border-emerald-400/50 transition-all duration-700 group ${
+                  visibleCards.includes(index)
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-8'
+                }`}
+                style={{ transitionDelay: `${index * 0.1}s` }}
               >
                 <div className="flex flex-col gap-4">
                   <div className={`bg-emerald-500 ${feature.gradient} rounded-xl p-3 w-fit group-hover:scale-110 transition-transform duration-300`}>
@@ -90,7 +140,12 @@ export default function AIPredictionEngine() {
         </div>
 
         {/* Optional Enhancement Section */}
-        <div className="bg-radial-[at_10%_10%] from-[#00FFA91A] to-[#00CC871A] to-10% border border-emerald-500/30 rounded-2xl p-8">
+        <div 
+          ref={enhancementBoxRef}
+          className={`bg-radial-[at_10%_10%] from-[#00FFA91A] to-[#00CC871A] to-10% border border-emerald-500/30 rounded-2xl p-8 transition-all duration-1000 ${
+            isEnhancementVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
+        >
           <div className="flex flex-col md:flex-row items-start gap-6">
             <div className="bg-emerald-500 to-teal-500 rounded-xl p-4 shrink-0">
               <Zap className="w-7 h-7 text-white" />
