@@ -56,7 +56,7 @@ export default function LeverageService() {
             <button className="bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-semibold px-6 py-2.5 rounded-lg transition-all text-sm">
               1-Year Validity
             </button>
-            <button className="bg-emerald-500/10 border border-emerald-500/30 hover:bg-pink-500/20 text-emerald-400 font-semibold px-6 py-2.5 rounded-lg transition-all text-sm">
+            <button className="bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-semibold px-6 py-2.5 rounded-lg transition-all text-sm">
               No Recurring Charges
             </button>
           </div>
@@ -79,7 +79,7 @@ export default function LeverageService() {
       `}
             >
               {/* Bottom Dark Border Glow */}
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/50 to-transparent pointer-events-none"></div>
 
               {/* Header */}
               <div>
@@ -98,8 +98,7 @@ export default function LeverageService() {
 
                 <p className="text-gray-500 text-xs mb-8">{plan.subtitle}</p>
               </div>
-                <div className="w-full h-px bg-emerald-500/20 mb-4"></div>
-
+              <div className="w-full h-px bg-emerald-500/20 mb-4"></div>
 
               {/* Leverage */}
               <div className="text-center mb-10">
@@ -117,10 +116,8 @@ export default function LeverageService() {
                 </div>
               </div>
 
-              
-
               {/* CTA Button */}
-              <button className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-2.5 rounded-lg transition-all shadow-lg shadow-emerald-500/30 text-sm mt-auto">
+              <button className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-2.5 rounded-lg transition-all shadow-lg shadow-emerald-500/30 text-sm mt-auto cursor-pointer">
                 Get Started
               </button>
             </div>
@@ -178,7 +175,7 @@ export default function LeverageService() {
           {/* Features */}
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                 <svg
                   className="w-2.5 h-2.5 text-black"
                   fill="none"
@@ -199,7 +196,7 @@ export default function LeverageService() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                 <svg
                   className="w-2.5 h-2.5 text-black"
                   fill="none"
@@ -220,7 +217,7 @@ export default function LeverageService() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                 <svg
                   className="w-2.5 h-2.5 text-black"
                   fill="none"

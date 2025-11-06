@@ -131,7 +131,7 @@ const HeroSection = () => {
           {/* Top Badge */}
           <div className="flex justify-center mb-8 animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 backdrop-blur-sm">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shrink-0"></div>
               <span className="text-[10px] sm:text-xs md:text-sm text-emerald-400 font-medium tracking-wider whitespace-nowrap overflow-hidden text-ellipsis">
                 BLOCKCHAIN-FIRST • AI-POWERED • 100% DECENTRALIZED
               </span>
