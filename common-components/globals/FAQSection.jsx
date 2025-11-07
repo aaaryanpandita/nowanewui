@@ -6,30 +6,37 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      question: "How accurate are the AI predictions?",
+      question: "What is NOWA?",
       answer:
-        "Our AI models are trained on vast amounts of historical market data and achieve an accuracy rate of over 75% in predicting short-term price movements. However, cryptocurrency markets are highly volatile, and no prediction system is 100% accurate. We recommend using our AI insights as one of many tools in your trading strategy.",
+        "NOWA is a hybrid AI + DeFi platform that merges artificial intelligence-driven trading insights with a decentralized leveraged trading protocol.In Phase-1, NOWA enables wallet-based, non-custodial leverage trading on the BNB Smart Chain (BSC). In Phase-2, the platform will introduce AI-powered prediction models and trading signals.",
     },
     {
-      question: "What's the minimum to get started?",
+      question: "How does NOWA work?",
       answer:
-        "You can start trading with as little as $50 worth of cryptocurrency. There's no minimum balance requirement to connect your wallet and explore the platform. Different leverage tiers may have different minimum requirements based on your subscription level.",
+        "NOWA operates through smart contracts that manage subscriptions, assign leverage, lock funds, execute swaps, and settle trades automatically. Users connect their wallets, pay a small subscription fee, and gain access to leveraged trading with transparent, on-chain settlements and real-time profit/loss tracking.",
+    },
+     {
+      question: "How does leverage work?",
+      answer:
+        "Leverage allows you to trade with more capital than you deposit. Example: If you trade 500 USDT under the Starter Plan (2× leverage), you’ll open a 1,000 USDT position. Profits and losses are calculated in real time, and you can close your position anytime.",
     },
     {
-      question: "Is this another pump-and-dump project?",
+      question: "Is NOWA custodial?",
       answer:
-        "Absolutely not. NOWA is built on transparent, audited smart contracts with a clear roadmap and real utility. Our platform provides genuine value through decentralized leverage trading and AI-powered insights. All our code is open-source and can be verified on-chain. We're committed to long-term sustainability and user protection.",
+        "No. NOWA is completely non-custodial — your funds never leave your wallet except when they are temporarily locked in the smart contract during a trade. All settlements, liquidations, and payouts happen automatically on-chain, ensuring transparency and security."
     },
+   
     {
-      question: "Do I need DeFi experience?",
+      question: "What are the benefits of holding NOWA tokens?",
       answer:
-        "No prior DeFi experience is required! Our platform is designed to be user-friendly for both beginners and experienced traders. We provide comprehensive tutorials, tooltips, and a practice mode where you can familiarize yourself with leverage trading without risking real funds. Our customer support team is also available 24/7 to help.",
+        "Holding NOWA tokens provides multiple perks: Reduced subscription fees, Automatic discounts based on wallet balance, Exclusive access to higher-tier or AI-powered trading features in future phases"
     },
-    {
-      question: "When does the airdrop end?",
+     {
+      question: "What is the AI Prediction Engine (Phase-2)?",
       answer:
-        "The token airdrop campaign runs until the end of Q1 2026 or until we reach 100,000 eligible participants, whichever comes first. Early participants receive larger allocations. To qualify, you need to connect your wallet, complete KYC verification, and maintain at least one active trade during the campaign period.",
+        "The upcoming AI Layer will integrate: Machine-learning-based market forecasting, Predictive volatility indicators, AI-generated trading signals, Risk scoring and trend alerts, This engine will empower traders with data-driven insights for every decision."
     },
+    
   ];
 
   const toggleFAQ = (index) => {

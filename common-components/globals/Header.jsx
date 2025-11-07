@@ -30,13 +30,13 @@ const NavbarStyled = () => {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-6">
           <Link
-            href="/claim"
+            href="#"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
           >
             Claim & Stake
           </Link>
           <Link
-            href="/dashboard"
+            href="#"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
           >
             Referral Dashboard

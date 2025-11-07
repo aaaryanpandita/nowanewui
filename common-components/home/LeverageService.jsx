@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { AnimatedCard,AnimatedTextCard } from '../animate/AnimatedCard';
 
 export default function LeverageService() {
   const [visibleCards, setVisibleCards] = useState([]);
   const cardsRef = useRef([]);
   const exampleBoxRef = useRef(null);
   const [isExampleVisible, setIsExampleVisible] = useState(false);
+
+  
 
   const plans = [
     {
@@ -178,124 +181,60 @@ export default function LeverageService() {
         </div>
 
         {/* Example Trade Scenario */}
-        <div 
-          ref={exampleBoxRef}
-          className={`bg-radial-[at_5%_5%] from-[#00FFA91A] to-[#00FFA91A] to-10% border border-gray-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-all duration-1000 ${
-            isExampleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          <h2 className="text-xl md:text-2xl font-bold mb-6">
-            Example Trade Scenario
-          </h2>
+      {/* Example Trade Scenario */}
+<div
+  ref={exampleBoxRef}
+  className={`bg-radial-[at_5%_5%] from-[#00FFA91A] to-[#00FFA91A] to-10% border border-gray-800/50 rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-all duration-1000 ${
+    isExampleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+  }`}
+>
+  <h2 className="text-xl md:text-2xl font-bold mb-6">
+    Example Trade Scenario
+  </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
-            <div className="bg-gray-950 border border-gray-600/50 rounded-lg p-4">
-              <div className="text-gray-500 text-xs mb-2 font-semibold">
-                DEPOSIT
-              </div>
-              <div className="text-2xl md:text-3xl font-bold text-emerald-400 mb-1">
-                500
-              </div>
-              <div className="text-gray-500 text-xs">USDT</div>
-            </div>
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+    {/* Animated Numbers */}
+    <AnimatedCard label="DEPOSIT" value={500} unit="USDT" visible={isExampleVisible} />
+    <AnimatedTextCard label="TIER" text="Starter" subText="2× Leverage" visible={isExampleVisible} />
+    <AnimatedCard label="CAPACITY" value={1000} unit="USDT to trade" visible={isExampleVisible} />
+    <AnimatedTextCard label="SETTLEMENT" text="Instant" subText="On-chain exit" visible={isExampleVisible} />
+  </div>
 
-            <div className="bg-gray-950 border border-gray-600/50 rounded-lg p-4">
-              <div className="text-gray-500 text-xs mb-2 font-semibold">
-                TIER
-              </div>
-              <div className="text-2xl md:text-3xl font-bold text-emerald-400 mb-1">
-                Starter
-              </div>
-              <div className="text-gray-500 text-xs">2× Leverage</div>
-            </div>
-
-            <div className="bg-gray-950 border border-gray-600/50 rounded-lg p-4">
-              <div className="text-gray-500 text-xs mb-2 font-semibold">
-                CAPACITY
-              </div>
-              <div className="text-2xl md:text-3xl font-bold text-emerald-400 mb-1">
-                1,000
-              </div>
-              <div className="text-gray-500 text-xs">USDT to trade</div>
-            </div>
-
-            <div className="bg-gray-950 border border-gray-600/50 rounded-lg p-4">
-              <div className="text-gray-500 text-xs mb-2 font-semibold">
-                SETTLEMENT
-              </div>
-              <div className="text-2xl md:text-3xl font-bold text-emerald-400 mb-1">
-                Instant
-              </div>
-              <div className="text-gray-500 text-xs">On-chain exit</div>
-            </div>
-          </div>
-
-          {/* Features */}
-          <div className="space-y-3">
-            <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                <svg
-                  className="w-2.5 h-2.5 text-black"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={4}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </div>
-              <span className="text-gray-300 text-sm">
-                Live P/L updates tracked by smart contract
-              </span>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                <svg
-                  className="w-2.5 h-2.5 text-black"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={4}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </div>
-              <span className="text-gray-300 text-sm">
-                Exit anytime for instant settlement
-              </span>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                <svg
-                  className="w-2.5 h-2.5 text-black"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={4}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </div>
-              <span className="text-gray-300 text-sm">
-                All calculations performed fully on-chain
-              </span>
-            </div>
-          </div>
+  {/* Features */}
+  <div className="space-y-3">
+    {[
+      "Live P/L updates tracked by smart contract",
+      "Exit anytime for instant settlement",
+      "All calculations performed fully on-chain",
+    ].map((text, i) => (
+      <div
+        key={i}
+        className={`flex items-start gap-3 transition-all duration-700 ${
+          isExampleVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"
+        }`}
+        style={{ transitionDelay: `${0.2 + i * 0.15}s` }}
+      >
+        <div className="w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+          <svg
+            className="w-2.5 h-2.5 text-black"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={4}
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
         </div>
+        <span className="text-gray-300 text-sm">{text}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
       </div>
     </div>
   );

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Zap, ArrowRight } from 'lucide-react';
 
+
 export default function TradingCTASection() {
   const [visibleCards, setVisibleCards] = useState([]);
   const cardsRef = useRef([]);

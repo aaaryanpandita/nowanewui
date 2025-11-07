@@ -27,8 +27,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Proxima is an AI solution that boosts your product's SEO ranking
-              and visibility.
+              The world's first hybrid protocol combining AI prediction models with smart-contract-based leveraged trading.
             </p>
           </div>
 

@@ -177,13 +177,13 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-20 px-4 animate-fade-in-up animate-delay-400">
             {/* Launch DAPP Button */}
             <button className="group bg-[#00D58D] hover:bg-emerald-400 text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_12px_rgba(16,185,129,0.6)]">
-              <span className="text-lg group-hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+              <span className="text-lg group-hover:scale-105 transition-transform duration-300 flex items-center gap-2 cursor-pointer">
                 <Rocket size={20} className="text-white" /> LAUNCH DAPPs
               </span>
             </button>
 
             {/* Read Litepaper Button */}
-            <button className="border border-emerald-500 text-emerald-400 hover:bg-emerald-500/10 font-semibold px-8 py-3 rounded-full transition-all duration-300">
+            <button className="border border-emerald-500 text-emerald-400 hover:bg-emerald-500/10 font-semibold px-8 py-3 rounded-full transition-all duration-300 cursor-pointer">
               Read Litepaper
             </button>
           </div>
