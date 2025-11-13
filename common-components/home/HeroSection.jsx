@@ -152,25 +152,22 @@ const HeroSection = () => {
           {/* Subtitle */}
           <div className="text-center mb-8 animate-fade-in-up animate-delay-200">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl text-emerald-400 font-bold mb-6">
-              DeFi Leverage Meets AI
+             Trade smarter On-chain
             </h2>
             <p className="text-base sm:text-lg text-gray-300 max-w-4xl mx-auto leading-relaxed px-4">
-              The world's first hybrid protocol combining AI prediction models
-              with smart-contract-based leveraged trading. Trade with up to 10x
-              decentralized leverage, backed by transparent on-chain logic and
-              zero custodial risk.
+             NOWA gives you the power to trade with up to 10x leverage, straight from your wallet. No exchanges. No middlemen
             </p>
           </div>
 
           {/* Feature Tags */}
           <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 text-xs sm:text-sm text-emerald-400 font-medium px-4 animate-fade-in-up animate-delay-300">
-            <span>BINANCE SMART CHAIN</span>
+            <span>Built on BSC</span>
             <span className="hidden sm:inline">•</span>
-            <span>NON-CUSTODIAL</span>
+            <span>2x–10x Leverage</span>
             <span className="hidden sm:inline">•</span>
-            <span>FULLY TRANSPARENT</span>
+            <span>Non-Custodial</span>
             <span className="hidden sm:inline">•</span>
-            <span>AI-ASSISTED SIGNALS</span>
+            <span>AI-Powered Future</span>
           </div>
 
           {/* CTA Buttons */}
@@ -212,7 +209,8 @@ const HeroSection = () => {
                   Non-Custodial
                 </h3>
                 <p className="framer-text text-gray-400 text-center text-sm">
-                  Smart contracts hold your funds
+                 Your funds stay in your wallet.<br/>
+                 Smart contracts do everything else.
                 </p>
               </div>
             </div>
@@ -236,10 +234,11 @@ const HeroSection = () => {
                   </svg>
                 </div>
                 <h3 className="framer-text text-xl font-bold text-center text-white mb-3">
-                  10× Leverage
+                 Up to 10× Leverage
                 </h3>
                 <p className="framer-text text-gray-400 text-center text-sm">
-                  Subscription-based tiers
+                  Multiply your buying power <br/>
+                  through subscription tiers.
                 </p>
               </div>
             </div>
@@ -266,7 +265,8 @@ const HeroSection = () => {
                   AI-Powered
                 </h3>
                 <p className="framer-text text-gray-400 text-center text-sm">
-                  Real-time market signals
+                 Future updates bring real-time signals
+                 and prediction models.
                 </p>
               </div>
             </div>

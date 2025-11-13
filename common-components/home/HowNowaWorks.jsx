@@ -12,52 +12,45 @@ export default function HowNowaWorks() {
     {
       id: "01",
       title: "Connect Wallet",
-      subtitle: "BSC-only access",
-      step: "Step 1 of 7",
+      subtitle: "Access NOWA on BSC and keep full custody of your funds.",
+      step: "Step 1 of 6",
       icon: "/icons/wallet.png",
     },
     {
       id: "02",
-      title: "Verify Subscription",
-      subtitle: "Smart contract auth",
-      step: "Step 2 of 7",
+      title: "Choose Your Plan",
+      subtitle: "Select a subscription tier and set your leverage level.",
+      step: "Step 2 of 6",
       icon: "/icons/tick.png",
     },
     {
       id: "03",
-      title: "Pay Yearly Fee",
-      subtitle: "1-year leverage unlock",
-      step: "Step 3 of 7",
+      title: "Activate Subscription",
+      subtitle: "Pay once and unlock leverage for the next 12 months.",
+      step: "Step 3 of 6",
       icon: "/icons/dollar.png",
     },
     {
       id: "04",
-      title: "Select Tier",
-      subtitle: "2×, 5×, or 10×",
-      step: "Step 4 of 7",
+      title: "Start a Position",
+      subtitle: "Pick the asset you want to trade and open your leveraged position.",
+      step: "Step 4 of 6",
       icon: "/icons/uptrend.png",
     },
     {
       id: "05",
-      title: "Funds Locked On-Chain",
-      subtitle: "Smart contract secured",
-      step: "Step 5 of 7",
+      title: "Smart-Contract Execution",
+      subtitle: "Your funds are locked on-chain and PnL updates in real time.",
+      step: "Step 5 of 6",
       icon: "/icons/secure.png",
     },
     {
       id: "06",
-      title: "Trade in Real-Time",
-      subtitle: "Live PnL updates",
-      step: "Step 6 of 7",
+      title: "Close Anytime",
+      subtitle: "Exit whenever you want with instant, on-chain settlement.",
+      step: "Step 6 of 6",
       icon: "/icons/trend.png",
-    },
-    {
-      id: "07",
-      title: "Instant Settlement",
-      subtitle: "Exit anytime",
-      step: "Step 7 of 7",
-      icon: "/icons/exit.png",
-    },
+    }
   ];
 
   useEffect(() => {
@@ -116,8 +109,7 @@ export default function HowNowaWorks() {
         How <span className="text-[#00FFA2]">NOWA</span> Works
       </h2>
       <p className="text-gray-300 mt-3 text-center max-w-xl text-sm md:text-base">
-        Automated, censorship-resistant, and fully transparent on-chain
-        execution
+        A simple, transparent way to trade with leverage — powered by smart contracts, not middlemen.
       </p>
 
       {/* Cards */}

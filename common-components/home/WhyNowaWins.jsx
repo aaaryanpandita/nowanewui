@@ -17,7 +17,7 @@ export default function WhyNowaWins() {
       },
       {
         threshold: 0.2, // Trigger when 20% of element is visible
-        rootMargin: "0px"
+        rootMargin: "0px",
       }
     );
 
@@ -68,17 +68,17 @@ export default function WhyNowaWins() {
 
       {/* Heading */}
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center">
-        Why <span className="text-[#00ffb2]">NOWA</span> Wins
+        The <span className="text-[#00ffb2]">NOWA</span> Advantage
       </h2>
       <p className="text-gray-400 mt-3 text-center max-w-2xl text-sm sm:text-base">
-        We combine CeFi UX with true DeFi transparency. No compromises.
+        Everything CeFi hides, DeFi makes transparent and NOWA gives you both.
       </p>
 
       {/* Table */}
-      <div 
+      <div
         ref={tableRef}
         className={`w-full max-w-6xl mt-10 border border-[#00ffb2]/20 rounded-xl overflow-hidden ${
-          isVisible ? 'animate-slide-up' : 'table-hidden'
+          isVisible ? "animate-slide-up" : "table-hidden"
         }`}
       >
         {/* Table Head */}
@@ -153,11 +153,11 @@ export default function WhyNowaWins() {
         ))}
       </div>
 
-      <p className="text-center mt-10 text-gray-300 max-w-xl text-sm sm:text-base">
-        With NOWA — you control your{" "}
+      <p className="text-center mt-10 text-gray-300 max-w-2xl text-sm sm:text-base">
+        With NOWA — you keep control of your{" "}
         <span className="text-[#00ffb2] font-medium">funds</span>, your{" "}
-        <span className="text-[#00ffb2] font-medium">keys</span>, and your
-        <span className="text-[#00ffb2] font-medium"> profit path</span>.
+        <span className="text-[#00ffb2] font-medium">wallet</span>, and your{" "}
+        <span className="text-[#00ffb2] font-medium">trading path</span>.
       </p>
     </section>
   );
