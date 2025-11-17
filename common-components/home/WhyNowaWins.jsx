@@ -16,7 +16,7 @@ export default function WhyNowaWins() {
         });
       },
       {
-        threshold: 0.2, // Trigger when 20% of element is visible
+        threshold: 0.2,
         rootMargin: "0px",
       }
     );
@@ -31,6 +31,22 @@ export default function WhyNowaWins() {
       }
     };
   }, []);
+
+  const otherPlatformsFeatures = [
+    "Scary liquidation levels",
+    "High risk of losing everything",
+    "Margin required",
+    "No AI risk engine",
+    "Sudden unexpected losses",
+  ];
+
+  const nowaFeatures = [
+    "No liquidation or wipe-outs",
+    "AI protects your leverage automatically",
+    "Zero margin, zero borrowing",
+    "Real-time safety adjustments",
+    "Transparent & decentralized",
+  ];
 
   return (
     <section className="w-full bg-black text-white py-16 md:py-24 px-4 flex flex-col items-center">
@@ -54,111 +70,65 @@ export default function WhyNowaWins() {
         }
       `}</style>
 
-      {/* Toggle Badge */}
-      <div className="mb-6 flex items-center gap-2 px-4 py-1 rounded-full border border-[#00FFA2]/50 bg-[#0B1A14]/40">
-        <div className="w-5 h-5 rounded-full bg-[#00FFA2]/15 flex items-center justify-center">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#00FFA2">
-            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
-          </svg>
-        </div>
-        <span className="text-[#00FFA2] text-xs sm:text-sm tracking-wide">
-          DEFI VS CEFI
+      {/* Badge */}
+      <div className="mb-6 px-4 py-1.5">
+        <span className="text-[#888888] text-xs sm:text-sm tracking-wider uppercase">
+          WHY NOWA IS BETTER
         </span>
       </div>
 
       {/* Heading */}
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center">
-        The <span className="text-[#00ffb2]">NOWA</span> Advantage
+        Choosing <span className="text-white">NOWA</span> over Others?
       </h2>
-      <p className="text-gray-400 mt-3 text-center max-w-2xl text-sm sm:text-base">
-        Everything CeFi hides, DeFi makes transparent and NOWA gives you both.
+      <p className="text-gray-400 mt-4 text-center max-w-2xl text-sm sm:text-base">
+        Soft-leverage gives you intelligent exposure instead of dangerous futures.
       </p>
 
-      {/* Table */}
+      {/* Comparison Section */}
       <div
         ref={tableRef}
-        className={`w-full max-w-6xl mt-10 border border-[#00ffb2]/20 rounded-xl overflow-hidden ${
+        className={`w-full max-w-6xl mt-12 ${
           isVisible ? "animate-slide-up" : "table-hidden"
         }`}
       >
-        {/* Table Head */}
-        <div className="hidden sm:grid grid-cols-3 bg-[#0d1512] text-gray-400 text-sm py-4 px-6">
-          <div>Feature</div>
-          <div className="text-center">CeFi</div>
-          <div className="text-center text-[#00ffb2]">NOWA</div>
+        {/* Headers */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <h3 className="text-xl sm:text-2xl font-semibold text-left">
+            Other Platforms
+          </h3>
+          <h3 className="text-xl sm:text-2xl font-semibold text-left text-[#00ffb2]">
+            NOWA
+          </h3>
         </div>
 
-        {/* Mobile Table Head */}
-        <div className="sm:hidden bg-[#0d1512] text-gray-400 text-xs py-3 px-4 grid grid-cols-2">
-          <div>Feature</div>
-          <div className="text-right text-[#00ffb2]">NOWA vs CeFi</div>
-        </div>
-
-        {/* Rows */}
-        {[
-          {
-            feature: "Self-custody",
-            cefi: <X className="text-red-500 mx-auto" />,
-            nowa: <Check className="text-[#00ffb2] mx-auto" />,
-          },
-          {
-            feature: "On-chain liquidation",
-            cefi: "Black-box",
-            nowa: "Fully transparent",
-          },
-          {
-            feature: "AI–assisted DeFi",
-            cefi: <X className="text-red-500 mx-auto" />,
-            nowa: <Check className="text-[#00ffb2] mx-auto" />,
-          },
-          {
-            feature: "No withdrawal restrictions",
-            cefi: <X className="text-red-500 mx-auto" />,
-            nowa: "Smart contract settlement",
-          },
-          {
-            feature: "Leverage Trading",
-            cefi: <Check className="text-yellow-400 mx-auto" />,
-            nowa: "2× to 10× via subscription",
-          },
-          {
-            feature: "Wallet-based login",
-            cefi: <X className="text-red-500 mx-auto" />,
-            nowa: "No KYC in Phase-1",
-          },
-        ].map((row, index) => (
-          <div
-            key={index}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm sm:text-base py-5 px-4 sm:px-6 border-t border-[#00ffb2]/10"
-          >
-            <div className="font-medium">{row.feature}</div>
-
-            {/* Mobile Layout */}
-            <div className="flex justify-between sm:hidden text-xs text-gray-400">
-              <span>CeFi:</span>
-              <span className="text-right">{row.cefi}</span>
-            </div>
-
-            <div className="flex justify-between sm:hidden text-xs text-[#00ffb2]">
-              <span>NOWA:</span>
-              <span className="text-right">{row.nowa}</span>
-            </div>
-
-            {/* Desktop Layout */}
-            <div className="hidden sm:block text-center">{row.cefi}</div>
-            <div className="hidden sm:block text-center text-[#00ffb2]">
-              {row.nowa}
-            </div>
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Other Platforms Column */}
+          <div className="space-y-5">
+            {otherPlatformsFeatures.map((feature, index) => (
+              <div key={index} className="flex items-start gap-3">
+                <X className="text-gray-500 flex-shrink-0 mt-0.5" size={20} />
+                <span className="text-gray-400 text-sm sm:text-base">
+                  {feature}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      <p className="text-center mt-10 text-gray-300 max-w-2xl text-sm sm:text-base">
-        With NOWA — you keep control of your{" "}
-        <span className="text-[#00ffb2] font-medium">funds</span>, your{" "}
-        <span className="text-[#00ffb2] font-medium">wallet</span>, and your{" "}
-        <span className="text-[#00ffb2] font-medium">trading path</span>.
-      </p>
+          {/* NOWA Column */}
+          <div className="space-y-5">
+            {nowaFeatures.map((feature, index) => (
+              <div key={index} className="flex items-start gap-3">
+                <Check className="text-[#00ffb2] flex-shrink-0 mt-0.5" size={20} />
+                <span className="text-gray-200 text-sm sm:text-base">
+                  {feature}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
