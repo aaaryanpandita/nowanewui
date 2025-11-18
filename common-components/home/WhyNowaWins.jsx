@@ -102,7 +102,7 @@ export default function WhyNowaWins() {
             <div className="space-y-4">
               {otherPlatformsFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <X className="text-gray-500 flex-shrink-0 mt-0.5" size={18} />
+                  <X className="text-gray-500 shrink-0 mt-0.5" size={18} />
                   <span className="text-gray-400 text-sm">
                     {feature}
                   </span>
@@ -119,7 +119,7 @@ export default function WhyNowaWins() {
             <div className="space-y-4">
               {nowaFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <Check className="text-[#00ffb2] flex-shrink-0 mt-0.5" size={18} />
+                  <Check className="text-[#00ffb2] shrink-0 mt-0.5" size={18} />
                   <span className="text-gray-200 text-sm">
                     {feature}
                   </span>
@@ -147,7 +147,7 @@ export default function WhyNowaWins() {
             <div className="space-y-5">
               {otherPlatformsFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <X className="text-gray-500 flex-shrink-0 mt-0.5" size={20} />
+                  <X className="text-gray-500 shrink-0 mt-0.5" size={20} />
                   <span className="text-gray-400 text-sm sm:text-base">
                     {feature}
                   </span>
@@ -159,7 +159,7 @@ export default function WhyNowaWins() {
             <div className="space-y-5">
               {nowaFeatures.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <Check className="text-[#00ffb2] flex-shrink-0 mt-0.5" size={20} />
+                  <Check className="text-[#00ffb2] shrink-0 mt-0.5" size={20} />
                   <span className="text-gray-200 text-sm sm:text-base">
                     {feature}
                   </span>

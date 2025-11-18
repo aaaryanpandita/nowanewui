@@ -51,7 +51,7 @@ export default function HyperliquidShowcase() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
             <div className="text-center sm:text-left">
               <h2 className="text-xl sm:text-2xl font-light flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center flex-shrink-0">
+                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center shrink-0">
                   <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-teal-400" />
                 </span>
                 Low fees
@@ -63,7 +63,7 @@ export default function HyperliquidShowcase() {
 
             <div className="text-center sm:text-left">
               <h2 className="text-xl sm:text-2xl font-light flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center text-teal-400 text-2xl sm:text-3xl flex-shrink-0">
+                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center text-teal-400 text-2xl sm:text-3xl shrink-0">
                   ✕
                 </span>
                 Up to 40× leverage
@@ -75,7 +75,7 @@ export default function HyperliquidShowcase() {
 
             <div className="text-center sm:text-left">
               <h2 className="text-xl sm:text-2xl font-light flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center flex-shrink-0">
+                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center shrink-0">
                   <Eye className="w-8 h-8 sm:w-9 sm:h-9 text-teal-400" />
                 </span>
                 Transparent
@@ -87,7 +87,7 @@ export default function HyperliquidShowcase() {
 
             <div className="text-center sm:text-left">
               <h2 className="text-xl sm:text-2xl font-light flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center flex-shrink-0">
+                <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-teal-400/40 flex items-center justify-center shrink-0">
                   <Zap className="w-8 h-8 sm:w-9 sm:h-9 text-teal-400" />
                 </span>
                 Seamless
