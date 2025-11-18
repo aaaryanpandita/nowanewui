@@ -101,7 +101,18 @@ export default function EverythingYouNeed() {
         @keyframes fadeInUp {
           from {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes slideUpFromBottom {
+          from {
+            opacity: 0;
+            transform: translateY(80px);
           }
           to {
             opacity: 1;
@@ -113,9 +124,13 @@ export default function EverythingYouNeed() {
           animation: fadeInUp 0.8s ease-out forwards;
         }
 
+        .animate-slide-up {
+          animation: slideUpFromBottom 1s ease-out forwards;
+        }
+
         .card-hidden {
           opacity: 0;
-          transform: translateY(30px);
+          transform: translateY(80px);
         }
       `}</style>
 
@@ -123,7 +138,7 @@ export default function EverythingYouNeed() {
         {/* Header */}
         <div
           className={`text-center mb-8 sm:mb-12 md:mb-16 ${
-            isVisible ? "animate-fade-in-up" : "card-hidden"
+            isVisible ? "animate-slide-up" : "card-hidden"
           }`}
         >
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 px-2">
@@ -141,13 +156,10 @@ export default function EverythingYouNeed() {
             <div
               key={index}
               className={`relative overflow-hidden bg-[#050505] border border-white/10 hover:border-emerald-600/40  rounded-2xl p-4 sm:p-5 md:p-6 shadow-[0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-all ${
-                isVisible ? "animate-fade-in-up" : "card-hidden"
+                isVisible ? "animate-slide-up" : "card-hidden"
               }`}
-              style={{ animationDelay: `${index * 100}ms` }}
+              style={{ animationDelay: `${index * 150}ms` }}
             >
-              {/* 🔥 Figma-style Radial Border Glow */}
-
-              {/* Content Wrapper */}
               <div className="relative z-1">
                 <div className="mb-4 sm:mb-5 md:mb-6">
                   <h3 className="text-lg sm:text-xl font-bold mb-2">
@@ -174,21 +186,16 @@ export default function EverythingYouNeed() {
         </div>
 
         {/* Middle 3 Features Grid */}
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-8 sm:mb-12">
           {middleFeatures.map((feature, index) => (
             <div
               key={index}
               className={`relative overflow-hidden bg-[#050505] border border-white/10 rounded-2xl p-4 sm:p-5 md:p-6 shadow-[0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-sm hover:border-emerald-600/40 transition-all ${
-                isVisible ? "animate-fade-in-up" : "card-hidden"
+                isVisible ? "animate-slide-up" : "card-hidden"
               }`}
-              style={{ animationDelay: `${(index + 2) * 100}ms` }}
+              style={{ animationDelay: `${(index + 2) * 150}ms` }}
             >
-              {/* 🔥 Figma-style Radial Border Glow */}
-
-              {/* Content Wrapper */}
               <div className="relative z-1">
-                {/* Image */}
                 <div className="relative h-40 sm:h-44 md:h-48 mb-4 sm:mb-5 md:mb-6 rounded-xl overflow-hidden bg-[#0a0a0a]">
                   <img
                     src={feature.image}
@@ -200,7 +207,6 @@ export default function EverythingYouNeed() {
                   />
                 </div>
 
-                {/* Text */}
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold mb-2">
                     {feature.title}
@@ -222,16 +228,14 @@ export default function EverythingYouNeed() {
               <div
                 key={index}
                 className={`bg-[#050505] border border-white/10 rounded-xl p-4 sm:p-5 backdrop-blur-sm hover:border-emerald-600/40 transition-all ${
-                  isVisible ? "animate-fade-in-up" : "card-hidden"
+                  isVisible ? "animate-slide-up" : "card-hidden"
                 }`}
-                style={{ animationDelay: `${(index + 5) * 100}ms` }}
+                style={{ animationDelay: `${(index + 5) * 150}ms` }}
               >
-                {/* Icon */}
                 <div className="mb-4 w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
                   <Icon className="text-white" size={20} />
                 </div>
 
-                {/* Content */}
                 <div>
                   <h3 className="text-base sm:text-lg font-bold mb-2">
                     {feature.title}

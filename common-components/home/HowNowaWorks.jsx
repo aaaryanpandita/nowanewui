@@ -167,13 +167,13 @@ export default function StrvyeBenefits() {
             return (
               <div
                 key={index}
-                className={`group relative bg-[#0a0a0a] border border-gray-800 rounded-2xl p-8 hover:border-[#00ffb2]/30 transition-all duration-300 hover:bg-[#0d0d0d] ${
+                className={`group relative bg-[#0a0a0a] border border-gray-800 rounded-2xl p-8 hover:border-[#00ffb2] transition-all duration-300 hover:bg-[#0d0d0d] ${
                   isVisible ? "animate-scale-in" : "card-hidden"
                 }`}
                 style={{ animationDelay: benefit.delay }}
               >
                 {/* Icon */}
-                <div className="mb-6 w-12 h-12 rounded-xl bg-[#B8C7D980]/10 flex items-center justify-center group-hover:bg-[#00ffb2]/20 transition-colors duration-300">
+                <div className="mb-6 w-12 h-12 rounded-xl bg-[#B8C7D980]/10 flex items-center justify-center  transition-colors duration-300">
                   <Icon className="text-[#FFFFFF]" size={24} />
                 </div>
 
@@ -188,7 +188,7 @@ export default function StrvyeBenefits() {
                 </p>
 
                 {/* Hover glow effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#00ffb2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-[#00ffb2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
               </div>
             );
           })}

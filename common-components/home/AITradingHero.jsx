@@ -1,6 +1,62 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
+
+function AnimatedCounter({ end, suffix = "", duration = 2000 }) {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTime;
+    let animationFrame;
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - percentage, 4);
+      const current = Math.floor(easeOutQuart * end);
+
+      setCount(current);
+
+      if (percentage < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [isVisible, end, duration]);
+
+  return (
+    <div ref={ref} className="text-4xl md:text-5xl font-bold mb-2 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent">
+      {count}{suffix}
+    </div>
+  );
+}
 
 export default function AITradingHero() {
   return (
@@ -60,32 +116,27 @@ export default function AITradingHero() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-6xl">
-          {/* Stats card */}
+          {/* Stats card 1 */}
           <div className="bg-[#020202] border border-white/10 rounded-xl p-8 text-center hover:border-gray-700 transition-all duration-300 min-h-60 w-[280px] flex flex-col justify-center mx-auto">
-            <div className="text-4xl md:text-5xl font-bold mb-2 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              50+
-            </div>
+            <AnimatedCounter end={50} suffix="+" />
             <div className="text-gray-400 text-sm">AI-monitored tokens</div>
           </div>
 
+          {/* Stats card 2 */}
           <div className="bg-[#020202] border border-white/10 rounded-xl p-8 text-center hover:border-gray-700 transition-all duration-300 min-h-60 w-[280px] flex flex-col justify-center mx-auto">
-            <div className="text-4xl md:text-5xl font-bold mb-2 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              10k+
-            </div>
+            <AnimatedCounter end={10} suffix="k+" duration={2500} />
             <div className="text-gray-400 text-sm">Active members</div>
           </div>
 
+          {/* Stats card 3 */}
           <div className="bg-[#020202] border border-white/10 rounded-xl p-8 text-center hover:border-gray-700 transition-all duration-300 min-h-60 w-[280px] flex flex-col justify-center mx-auto">
-            <div className="text-4xl md:text-5xl font-bold mb-2 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              90%
-            </div>
+            <AnimatedCounter end={90} suffix="%" duration={2200} />
             <div className="text-gray-400 text-sm">User safety improvement</div>
           </div>
 
+          {/* Stats card 4 */}
           <div className="bg-[#020202] border border-white/10 rounded-xl p-8 text-center hover:border-gray-700 transition-all duration-300 min-h-60 w-[280px] flex flex-col justify-center mx-auto">
-            <div className="text-4xl md:text-5xl font-bold mb-2 bg-linear-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              100+
-            </div>
+            <AnimatedCounter end={100} suffix="+" duration={2300} />
             <div className="text-gray-400 text-sm">
               Signals analyzed per minute
             </div>
